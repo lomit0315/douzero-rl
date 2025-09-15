@@ -15,8 +15,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from django.http import HttpResponse
+
+def home_view(request):
+    return HttpResponse("RLCard Showdown Backend is running. Frontend should be accessed at http://127.0.0.1:3000/")
 
 urlpatterns = [
+    path('', home_view, name='home'),
     path('tournament/', include('tournament.urls')),
     path('admin/', admin.site.urls),
 ]
